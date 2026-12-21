@@ -3,7 +3,8 @@ package shittymon;
 public class Creature {
     private String name;
     private String id;
-    private int hp;
+    private double hp;
+    private double currrenthp;
     private int atk;
     private int def;
     private int spd;
@@ -11,7 +12,47 @@ public class Creature {
     private int growth; // how much will stats grow on level up (same for all stats for now)
     private Move[] moves;
 
-    public Creature (String name, String id, int hp, int atk, int def,int spd,int growth,Move[] moves ){
+    public double getCurrrenthp() {
+        return currrenthp;
+    }
+
+    public void setCurrrenthp(double currrenthp) {
+        this.currrenthp = currrenthp;
+    }
+
+    public Move[] getMoves() {
+        return moves;
+    }
+
+    public int getLevel() {
+        return level;
+    }
+
+    public int getSpd() {
+        return spd;
+    }
+
+    public int getDef() {
+        return def;
+    }
+
+    public int getAtk() {
+        return atk;
+    }
+
+    public double getHp() {
+        return hp;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public Creature (String name, String id, int hp, int atk, int def, int spd, int growth, Move[] moves ){
         this.name=name;
         this.id=id;
         this.hp=hp;
@@ -30,10 +71,5 @@ public class Creature {
         hp= hp+growth*level;
         System.out.println(name+" has leveled up to level "+level+"!");
     }
-    public void useMove(int movenum){//selects which move to use (movenum) and uses it
-        if (moves[movenum].type="damage"){
 
-            }
-        }
-    }
 }
