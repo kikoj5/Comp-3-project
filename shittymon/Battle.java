@@ -10,7 +10,7 @@ public class Battle {
     }
 
     public void useMove(){
-        Creature.useMove();
+
     }
 
 

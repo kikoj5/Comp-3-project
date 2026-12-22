@@ -3,8 +3,8 @@ package shittymon;
 public class Creature {
     private String name;
     private String id;
-    private double hp;
-    private double currrenthp;
+    private int hp;
+    private int currrenthp;
     private int atk;
     private int def;
     private int spd;
@@ -12,11 +12,11 @@ public class Creature {
     private int growth; // how much will stats grow on level up (same for all stats for now)
     private Move[] moves;
 
-    public double getCurrrenthp() {
+    public int getCurrrenthp() {
         return currrenthp;
     }
 
-    public void setCurrrenthp(double currrenthp) {
+    public void setCurrrenthp(int currrenthp) {
         this.currrenthp = currrenthp;
     }
 
@@ -40,7 +40,7 @@ public class Creature {
         return atk;
     }
 
-    public double getHp() {
+    public int getHp() {
         return hp;
     }
 

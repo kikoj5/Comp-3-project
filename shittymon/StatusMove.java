@@ -10,7 +10,11 @@ public class StatusMove extends Move{
 
     @Override
     public String apply(Creature creature1, Creature creature2){
+        if(usePp()){
         creature2.addStatus(effect);
         return creature1.getName()+" used "+move_name+"! "+creature2.getName()+" has "+effect.getName()+".";
+        }else {
+            return "move not used!";
+        }
     }
 }
