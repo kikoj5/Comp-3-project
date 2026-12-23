@@ -56,6 +56,7 @@ public class Creature {
         this.name=name;
         this.id=id;
         this.hp=hp;
+        this.currrenthp=hp;
         this.atk=atk;
         this.def=def;
         this.spd=spd;
@@ -72,4 +73,11 @@ public class Creature {
         System.out.println(name+" has leveled up to level "+level+"!");
     }
 
+    public void heal(int healAmount) {
+        if (currrenthp<hp) { //right now it is possible to overheal, but you cant heal if youre at your regular hp
+            currrenthp +=healAmount;
+        } else{
+            System.out.println("You are already at max hp!");
+        }
+    }
 }
