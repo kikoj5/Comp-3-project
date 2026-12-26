@@ -3,26 +3,32 @@ package shittymon;
 import java.util.ArrayList;
 
 public class Creature {
-    private String name;
-    private String id;
-    private String type;
-    private int hp;
-    private int currrenthp;
-    private int atk;
-    private int def;
-    private int spd;
+    private final String name;
+    private final String id;
+    private final String type;
+    private final int hp;
+    private int currenthp;
+    private final int hpGrowth;
+    private final int atk;
+    private int currentAtk;
+    private final int atkGrowth;
+    private final int def;
+    private int currentDef;
+    private final int defGrowth;
+    private final int spd;
+    private int currentSpd;
+    private final int spdGrowth;
     private int level;
-    private int growth; // how much will stats grow on level up (same for all stats for now)
-    private Move[] moves;
+    private final Move[] moves;
     private ArrayList<StatusEffect> statuses = new ArrayList<StatusEffect>();
     private ArrayList<Integer> turnsLeft = new ArrayList<Integer>(); // same order as statuses
 
-    public int getCurrrenthp() {
-        return currrenthp;
+    public int getCurrenthp() {
+        return currenthp;
     }
 
-    public void setCurrrenthp(int currrenthp) {
-        this.currrenthp = currrenthp;
+    public void setCurrenthp(int currenthp) {
+        this.currenthp = currenthp;
     }
 
     public Move[] getMoves() {
@@ -53,6 +59,18 @@ public class Creature {
         return id;
     }
 
+    public int getCurrentAtk() {
+        return currentAtk;
+    }
+
+    public int getCurrentSpd() {
+        return currentSpd;
+    }
+
+    public int getCurrentDef() {
+        return currentDef;
+    }
+
     public String getType() {
         return type;
     }
@@ -61,26 +79,42 @@ public class Creature {
         return name;
     }
 
-    public Creature (String name, String id, String type, int hp, int atk, int def, int spd, int growth, Move[] moves ){
+    public Creature (String name, String id, String type, int hp,int hpGrowth, int atk,int atkGrowth,int def,int defGrowth, int spd,int spdGrowth,Move[] moves ){
         this.name=name;
         this.id=id;
         this.type=type;
         this.hp=hp;
-        this.currrenthp=hp;
-        this.atk=atk;
-        this.def=def;
-        this.spd=spd;
         this.level=1;
+        this.currenthp=hp;
+        this.hpGrowth=hpGrowth;
+        this.atk=atk;
+        this.atkGrowth=atkGrowth;
+        this.currentAtk = atk+atkGrowth*level;
+        this.def=def;
+        this.defGrowth=defGrowth;
+        this.currentDef=def+defGrowth*level;
+        this.spd=spd;
+        this.spdGrowth=spdGrowth;
+        this.currentSpd=spd+spdGrowth*level;
+
+        if (moves==null ||moves.length != 4) {//creature must have 4 moves.
+            throw new IllegalArgumentException("A creature must have exactly 4 moves");
+        }
+        for (int i=0;i<4;i++){
+            if (moves[i]==null){
+                throw new IllegalArgumentException("Invalid moves");
+            }
+        }
         this.moves=moves;
-        this.growth=growth;
+
     }
 
     public void levelUp(){
         level++;
-        atk= atk+growth*level;
-        def= def+growth*level;
-        spd= spd+growth*level;
-        hp= hp+growth*level;
+        currentAtk= atk+atkGrowth*level;
+        currentDef= def+defGrowth*level;
+        currentSpd= spd+spdGrowth*level;
+        currenthp= hp+hpGrowth*level;
         System.out.println(name+" has leveled up to level "+level+"!");
     }
 
@@ -88,8 +122,8 @@ public class Creature {
         if (healAmount <= 0) {
             return 0; // no negative healing
         }
-        int healed = Math.min(healAmount, hp - currrenthp); // can't go above max hp
-        currrenthp += healed;
+        int healed = Math.min(healAmount, hp - currenthp); // can't go above max hp
+        currenthp += healed;
         return healed;
     }
 

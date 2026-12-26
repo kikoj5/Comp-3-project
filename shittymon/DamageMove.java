@@ -19,8 +19,8 @@ public class DamageMove extends Move{
         if (usePp()) {
             double multiplier = TypeChart.getMultiplier(type, creature2.getType());
             damage = (int) max(1, round((double) power * creature1.getAtk() / creature2.getDef() * multiplier * (creature1.getLevel() + 4) / 25));
-            creature2.setCurrrenthp(max(0, creature2.getCurrrenthp() - damage)); // hp stops at 0
-            return creature1.getName() + " used " + move_name + " dealing " + damage + " ! hp is now" + creature2.getCurrrenthp();
+            creature2.setCurrenthp(max(0, creature2.getCurrenthp() - damage)); // hp stops at 0
+            return creature1.getName() + " used " + move_name + " dealing " + damage + " ! hp is now" + creature2.getCurrenthp();
         }
         else return "Move not used!";
     }
