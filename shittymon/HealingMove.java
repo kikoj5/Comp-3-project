@@ -11,8 +11,8 @@ public class HealingMove extends Move{
     @Override
     public String apply(Creature creature1, Creature creature2){
         if(usePp()) {
-            creature1.heal(healAmount); // only heals the user
-            return creature1.getName() + " used " + move_name + " and recovered " + healAmount + " HP.";
+            int healed = creature1.heal(healAmount); // only heals the user
+            return creature1.getName() + " used " + move_name + " and recovered " + healed + " HP.";
         }
         else return "Move not used!";
     }
