@@ -1,4 +1,7 @@
+
 package shittymon;
+import java.util.ArrayList;
+import java.util.Random;
 
 import java.util.ArrayList;
 
@@ -118,13 +121,12 @@ public class Creature {
         System.out.println(name+" has leveled up to level "+level+"!");
     }
 
-    public int heal(int healAmount) {
-        if (healAmount <= 0) {
-            return 0; // no negative healing
+       public int heal(int healAmount) {
+        if (healAmount <= 0 || currenthp >= getMaxHp()) {
+            return 0;
         }
-        int healed = Math.min(healAmount, hp - currenthp); // can't go above max hp
-        currenthp += healed;
-        return healed;
+        currenthp += healAmount; // can go a bit over max, Francisco's idea
+        return healAmount;
     }
 
     // getting the same status again just resets it to 3 turns
@@ -136,5 +138,67 @@ public class Creature {
         } else {
             turnsLeft.set(position, 3);
         }
+    }
+        public int getMaxHp() {
+        return hp + hpGrowth * level;
+    }
+
+    public boolean isFainted() {
+        return currenthp <= 0;
+    }
+
+    // attack after Weaken
+    public int getEffectiveAtk() {
+        double value = currentAtk;
+        for (int i = 0; i < statuses.size(); i++) {
+            value = value * statuses.get(i).getAtkMultiplier();
+        }
+        return Math.max(1, (int) Math.round(value));
+    }
+
+    // paralysis can make the creature lose its action
+    public boolean skipsAction(Random random) {
+        boolean skips = false;
+        for (int i = 0; i < statuses.size(); i++) {
+            if (random.nextDouble() < statuses.get(i).getSkipChance()) {
+                skips = true;
+            }
+        }
+        return skips;
+    }
+
+    public ArrayList<String> takeStatusDamage() {
+        ArrayList<String> messages = new ArrayList<String>();
+        for (int i = 0; i < statuses.size(); i++) {
+            int fraction = statuses.get(i).getDamageFraction();
+            if (fraction > 0 && !isFainted()) {
+                int damage = Math.max(1, getMaxHp() / fraction);
+                currenthp = Math.max(0, currenthp - damage);
+                messages.add(name + " lost " + damage + " HP from " + statuses.get(i).getName() + ".");
+            }
+        }
+        return messages;
+    }
+
+    public void updateStatuses() {
+        // backwards, so removing one doesn't skip the next
+        for (int i = statuses.size() - 1; i >= 0; i--) {
+            int left = turnsLeft.get(i) - 1;
+            if (left == 0) {
+                statuses.remove(i);
+                turnsLeft.remove(i);
+            } else {
+                turnsLeft.set(i, left);
+            }
+        }
+    }
+
+    public void resetForBattle() {
+        currenthp = getMaxHp();
+        for (int i = 0; i < moves.length; i++) {
+            moves[i].setCurrentpp(moves[i].getMaxpp());
+        }
+        statuses.clear();
+        turnsLeft.clear();
     }
 }
