@@ -1,17 +1,13 @@
 package shittymon;
 
-public class Battle {
-    public Creature creature1;
-    public Creature creature2;
+import java.util.ArrayList;
 
-    public Battle(Creature c1, Creature c2){
-        this.creature1=c1;
-        this.creature2=c2;
-    }
-
-    public void useMove(){
-
-    }
-
-
+public interface Battle {
+//all abstract methods, so no body.
+    void playTurn();
+    boolean isOver();
+    Creature getWinner();
+    Creature getPlayer();
+    Creature getEnemy();
+    ArrayList<String> getLastMessages();
 }

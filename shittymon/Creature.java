@@ -3,8 +3,6 @@ package shittymon;
 import java.util.ArrayList;
 import java.util.Random;
 
-import java.util.ArrayList;
-
 public class Creature {
     private final String name;
     private final String id;
@@ -88,7 +86,7 @@ public class Creature {
         this.type=type;
         this.hp=hp;
         this.level=1;
-        this.currenthp=hp;
+        this.currenthp=hp+hpGrowth*level;
         this.hpGrowth=hpGrowth;
         this.atk=atk;
         this.atkGrowth=atkGrowth;
@@ -125,7 +123,7 @@ public class Creature {
         if (healAmount <= 0 || currenthp >= getMaxHp()) {
             return 0;
         }
-        currenthp += healAmount; // can go a bit over max, Francisco's idea
+        currenthp += healAmount; // allows overhealing when under max hp
         return healAmount;
     }
 

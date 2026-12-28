@@ -6,10 +6,10 @@ public class StatusEffect {
     public static final StatusEffect PARALYSIS = new StatusEffect("Paralysis", 0, 0.25, 1);
     public static final StatusEffect WEAKEN = new StatusEffect("Weaken", 0, 0, 0.5);
 
-    private String name;
-    private int damageFraction; // 8 means 1/8 of max hp per turn
-    private double skipChance;
-    private double atkMultiplier;
+    private final String name;
+    private final int damageFraction; // 8 means 1/8 of max hp per turn
+    private final double skipChance;
+    private final double atkMultiplier;
 
     public StatusEffect(String name, int damageFraction, double skipChance, double atkMultiplier) {
         this.name = name;

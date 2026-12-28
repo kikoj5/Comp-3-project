@@ -1,10 +1,13 @@
 package shittymon;
 
 public class StatusMove extends Move{
-    private StatusEffect effect;
+    private final StatusEffect effect;
 
     public StatusMove(String name, StatusEffect effect, int maxpp){
         super(name, maxpp);
+        if(effect==null){
+            throw new IllegalArgumentException("Status effect cannot be null.");
+        }
         this.effect=effect;
     }
 
