@@ -155,8 +155,9 @@ public class Creature {
     }
 
     // paralysis can make the creature lose its action
-    public boolean skipsAction(Random random) {
+    public boolean skipsAction() {
         boolean skips = false;
+        Random random= new Random();
         for (int i = 0; i < statuses.size(); i++) {
             if (random.nextDouble() < statuses.get(i).getSkipChance()) {
                 skips = true;
@@ -198,5 +199,20 @@ public class Creature {
         }
         statuses.clear();
         turnsLeft.clear();
+    }
+    public Move getMove(int i){ // player picks 1 to 4 for the move because its more natural
+        return moves[i-1]; // subtract 1 bc the indexes start at 0.
+    }
+    public Move getRandomMove(){ //gets a random move (for the AI)
+        Random random= new Random();
+        ArrayList<Move> movesPP= new ArrayList<Move>();
+        for(int i=0; i<4;i++){
+           if(moves[i].getCurrentpp()>0){
+               movesPP.add(moves[i]);
+           }
+        }
+        if (!movesPP.isEmpty()) {
+            return movesPP.get(random.nextInt(movesPP.size()));
+        }else return DamageMove.FALLBACK;
     }
 }
