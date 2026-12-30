@@ -8,6 +8,10 @@ public class HealingMove extends Move{
         this.healAmount=healAmount;
     }
 
+    public int getHealAmount() {
+        return healAmount;
+    }
+
     @Override
     public String apply(Creature creature1, Creature creature2){
         if(usePp()) {

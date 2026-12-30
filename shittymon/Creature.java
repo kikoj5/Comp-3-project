@@ -20,6 +20,7 @@ public class Creature {
     private int currentSpd;
     private final int spdGrowth;
     private int level;
+    private String spritePath;
     private final Move[] moves;
     private ArrayList<StatusEffect> statuses = new ArrayList<StatusEffect>();
     private ArrayList<Integer> turnsLeft = new ArrayList<Integer>(); // same order as statuses
@@ -80,7 +81,7 @@ public class Creature {
         return name;
     }
 
-    public Creature (String name, String id, String type, int hp,int hpGrowth, int atk,int atkGrowth,int def,int defGrowth, int spd,int spdGrowth,Move[] moves ){
+    public Creature (String name, String id, String type, int hp,int hpGrowth, int atk,int atkGrowth,int def,int defGrowth, int spd,int spdGrowth,Move[] moves,String spritePath){
         this.name=name;
         this.id=id;
         this.type=type;
@@ -107,9 +108,18 @@ public class Creature {
             }
         }
         this.moves=moves;
+        this.spritePath=spritePath;
 
     }
-
+    public void setLevel(int i){ //for loading a creature
+        if(i>=1) {
+            this.level=i;
+            currentAtk = atk + atkGrowth * level;
+            currentDef = def + defGrowth * level;
+            currentSpd = spd + spdGrowth * level;
+            currenthp = hp + hpGrowth * level;
+        }else throw new IllegalArgumentException("Saved creature has invalid level");
+    }
     public void levelUp(){
         level++;
         currentAtk= atk+atkGrowth*level;
@@ -192,6 +202,14 @@ public class Creature {
         }
     }
 
+    public void setSpritePath(String spritePath) {
+        this.spritePath = spritePath;
+    }
+
+    public String getSpritePath() {
+        return spritePath;
+    }
+
     public void resetForBattle() {
         currenthp = getMaxHp();
         for (int i = 0; i < moves.length; i++) {
@@ -214,5 +232,21 @@ public class Creature {
         if (!movesPP.isEmpty()) {
             return movesPP.get(random.nextInt(movesPP.size()));
         }else return DamageMove.FALLBACK;
+    }
+
+    public int getHpGrowth() {
+        return hpGrowth;
+    }
+
+    public int getAtkGrowth() {
+        return atkGrowth;
+    }
+
+    public int getDefGrowth() {
+        return defGrowth;
+    }
+
+    public int getSpdGrowth() {
+        return spdGrowth;
     }
 }

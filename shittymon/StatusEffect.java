@@ -33,4 +33,5 @@ public class StatusEffect {
     public double getAtkMultiplier() {
         return atkMultiplier;
     }
+
 }

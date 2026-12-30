@@ -41,8 +41,8 @@ public class Menu extends JFrame {
 
 
             // 12-argument Creature constructor with id, growth rates, and 4 moves[span_0](start_span)[span_0](end_span)
-            Creature p1 = new Creature("Testmon A", "1", "Grass", 50, 5, 12, 2, 10, 2, 10, 2, moves1);
-                    Creature p2 = new Creature("Testmon B", "2", "Fire",   50, 5, 12, 2, 10, 2, 10, 2, moves2);
+            Creature p1 = new Creature("Testmon A", "1", "Grass", 50, 5, 12, 2, 10, 2, 10, 2, moves1,null);
+                    Creature p2 = new Creature("Testmon B", "2", "Fire",   50, 5, 12, 2, 10, 2, 10, 2, moves2,null);
 
                     Battle battle = new SingleBattle(p1, p2);
             new GameWindow(battle).setVisible(true);

@@ -11,6 +11,10 @@ public class StatusMove extends Move{
         this.effect=effect;
     }
 
+    public StatusEffect getEffect() {
+        return effect;
+    }
+
     @Override
     public String apply(Creature creature1, Creature creature2){
         if(usePp()){
@@ -20,4 +24,5 @@ public class StatusMove extends Move{
             return "move not used!";
         }
     }
+
 }

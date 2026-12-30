@@ -13,6 +13,9 @@ public class SingleBattle implements Battle {
     public SingleBattle(Creature c1, Creature c2){
         this.creature1=c1;
         this.creature2=c2;
+        //reset all creatures to not carry over any effects from previous battles
+        creature1.resetForBattle();
+        creature2.resetForBattle();
         this.last_messages= new ArrayList<>();
     }
 
@@ -63,7 +66,7 @@ public class SingleBattle implements Battle {
         last_messages.clear();//clears messages from last turn
 
         Creature first= getFirstCreature();
-        Creature second= null;
+        Creature second;
         if (first==creature1){
             second= creature2;
         }else {
@@ -83,8 +86,8 @@ public class SingleBattle implements Battle {
         }else{last_messages.add(first.getName()+" skipped turn...");}
         if(isOver()){return;} //check if first got the kill
         last_messages.addAll(first.takeStatusDamage());
-        first.updateStatuses();
         if(isOver()){return;} //check if first got killed by statuses
+        first.updateStatuses();
 
         // second creature's turn
         if(!second.skipsAction()){
@@ -97,7 +100,7 @@ public class SingleBattle implements Battle {
         }else{last_messages.add(second.getName()+" skipped turn...");}
         if(isOver()){return;}
         last_messages.addAll(second.takeStatusDamage());
-        second.updateStatuses();
         if(isOver()){return;}
+        second.updateStatuses();
     }
 }

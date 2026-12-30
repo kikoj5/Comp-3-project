@@ -8,6 +8,14 @@ public class DamageMove extends Move{
     private int power;
     private String type;
 
+    public int getPower() {
+        return power;
+    }
+
+    public String getType() {
+        return type;
+    }
+
     public DamageMove(String name, String type, int maxpp, int power){
         super(name, maxpp);
         this.power=power;
