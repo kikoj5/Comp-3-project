@@ -2,12 +2,13 @@ package shittymon;
 
 import java.util.ArrayList;
 import java.util.Random;
-import java.util.Scanner;
+
 
 public class SingleBattle implements Battle {
     private final Creature creature1; //player
     private final Creature creature2;//enemy
     private final ArrayList<String> last_messages;
+    private final Random random = new Random();
 
     public SingleBattle(Creature c1, Creature c2){
         this.creature1=c1;
@@ -50,17 +51,17 @@ public class SingleBattle implements Battle {
         } else if (creature2.getCurrentSpd()>creature1.getCurrentSpd()) {
             return creature2;
         }else {
-            Random random= new Random();
             return random.nextBoolean() ? creature1:creature2;  //50/50 chance
         }
 
     }
     @Override
-    public void playTurn() {
+    public void playTurn(Move playerMove) {
         if(isOver()){//check if the battle is over
             return;
         }
         last_messages.clear();//clears messages from last turn
+
         Creature first= getFirstCreature();
         Creature second= null;
         if (first==creature1){
@@ -68,12 +69,13 @@ public class SingleBattle implements Battle {
         }else {
             second = creature1;
         }
+
         //first creatures turn
         if(!first.skipsAction()){
             if(first==getPlayer()){
-                Scanner scanner=new Scanner(System.in);//scanner to be replaced with GUI
-                System.out.println("What move do you want to use?");
-                last_messages.add(getPlayer().getMove(scanner.nextInt()).apply(getPlayer(),getEnemy()));
+
+                last_messages.add(playerMove.apply(getPlayer(),getEnemy()));
+
                 //big line huh? Asks the move the player wants to use, then uses it, and then it adds the message to the log.
             }else {
                 last_messages.add(getEnemy().getRandomMove().apply(getEnemy(),getPlayer()));
@@ -83,12 +85,12 @@ public class SingleBattle implements Battle {
         last_messages.addAll(first.takeStatusDamage());
         first.updateStatuses();
         if(isOver()){return;} //check if first got killed by statuses
+
         // second creature's turn
         if(!second.skipsAction()){
             if(second==getPlayer()){
-                Scanner scanner=new Scanner(System.in);//scanner to be replaced with GUI
-                System.out.println("What move do you want to use?");
-                last_messages.add(getPlayer().getMove(scanner.nextInt()).apply(getPlayer(),getEnemy()));
+
+                last_messages.add(playerMove.apply(getPlayer(),getEnemy()));
             }else {
                 last_messages.add(getEnemy().getRandomMove().apply(getEnemy(),getPlayer()));
             }
