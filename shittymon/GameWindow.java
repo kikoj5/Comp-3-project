@@ -2,10 +2,13 @@ package shittymon;
 
 import javax.swing.*;
 import java.awt.*;
+import java.io.File;
 
 // Battle window: connects battle logic (Battle) with buttons, HP bars, and the log
 public class GameWindow extends JFrame {
     private final Battle battle; // Ready battle instance passed from Menu
+    private final JLabel playerSprite = new JLabel("", SwingConstants.CENTER);
+    private final JLabel enemySprite = new JLabel("", SwingConstants.CENTER);
     private final JLabel playerInfo = new JLabel();
     private final JLabel enemyInfo = new JLabel();
     private final HpBarPanel playerHpBar = new HpBarPanel();
@@ -19,7 +22,7 @@ public class GameWindow extends JFrame {
 
         // Set up the frame and split it into 3 zones: stats on top, log in center, controls at bottom
         setTitle("Shittymon - Battle");
-        setSize(620, 440);
+        setSize(620, 560);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
@@ -32,11 +35,16 @@ public class GameWindow extends JFrame {
         refreshUI();
     }
 
-    // Top panel: names, types, HP text, and HP bars for both creatures
+    // Top panel: sprites, names, types, HP text, and HP bars for both creatures
     private JPanel buildStatsPanel() {
-        JPanel panel = new JPanel(new GridLayout(2, 2, 12, 6));
+        JPanel panel = new JPanel(new GridLayout(3, 2, 12, 6));
         panel.setBorder(BorderFactory.createEmptyBorder(12, 12, 4, 12));
 
+        playerSprite.setPreferredSize(new Dimension(96, 96));
+        enemySprite.setPreferredSize(new Dimension(96, 96));
+
+        panel.add(playerSprite);
+        panel.add(enemySprite);
         panel.add(playerInfo);
         panel.add(enemyInfo);
         panel.add(playerHpBar);
@@ -90,10 +98,13 @@ public class GameWindow extends JFrame {
         refreshUI();
     }
 
-    // Refresh the screen after start or turn: HP, PP on buttons, log, and win check
+    // Refresh the screen after start or turn: sprites, HP, PP on buttons, log, and win check
     private void refreshUI() {
         Creature player = battle.getPlayer();
         Creature enemy = battle.getEnemy();
+
+        updateSprite(playerSprite, player);
+        updateSprite(enemySprite, enemy);
 
         updateHpBar(playerHpBar, player);
         updateHpBar(enemyHpBar, enemy);
@@ -126,6 +137,27 @@ public class GameWindow extends JFrame {
                 JOptionPane.showMessageDialog(this, text);
             }
         }
+    }
+
+    private void updateSprite(JLabel label, Creature c) {
+        String path = c.getSpritePath();
+        if (path == null || path.isBlank()) {
+            label.setIcon(null);
+            label.setText("[no sprite]");
+            return;
+        }
+
+        File file = new File(path);
+        if (!file.exists()) {
+            label.setIcon(null);
+            label.setText("[missing: " + path + "]");
+            return;
+        }
+
+        ImageIcon icon = new ImageIcon(file.getAbsolutePath());
+        Image scaled = icon.getImage().getScaledInstance(96, 96, Image.SCALE_SMOOTH);
+        label.setText(null);
+        label.setIcon(new ImageIcon(scaled));
     }
 
     private String formatCreatureHeader(String role, Creature c) {
@@ -168,12 +200,13 @@ public class GameWindow extends JFrame {
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
             int w = getWidth();
-            int h = getHeight();
+            int h = Math.min(getHeight(), 20);
+            int y = (getHeight() - h) / 2;
             int arc = h;
 
             // Track
             g2.setColor(new Color(225, 228, 232));
-            g2.fillRoundRect(0, 0, w, h, arc, arc);
+            g2.fillRoundRect(0, y, w, h, arc, arc);
 
             // Fill
             double ratio = (double) currentHp / maxHp;
@@ -190,14 +223,15 @@ public class GameWindow extends JFrame {
 
             if (fillW > 0) {
                 g2.setColor(fillColor);
-                g2.fillRoundRect(0, 0, fillW, h, arc, arc);
+                g2.fillRoundRect(0, y, fillW, h, arc, arc);
             }
 
             // Subtle border
             g2.setColor(new Color(190, 195, 202));
-            g2.drawRoundRect(0, 0, w - 1, h - 1, arc, arc);
+            g2.drawRoundRect(0, y, w - 1, h - 1, arc, arc);
 
             g2.dispose();
         }
+
     }
 }

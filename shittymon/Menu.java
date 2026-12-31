@@ -2,6 +2,9 @@ package shittymon;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Collections;
 
 //main menu window
 public class Menu extends JFrame {
@@ -24,29 +27,16 @@ public class Menu extends JFrame {
 
         // temporary placeholders
         randomBattleBtn.addActionListener(e -> {
-            // Temporary placeholder moves until the 6-creature dataset is wired in
-            Move[] moves1 = {
-                    new DamageMove("Quick Jab", "Grass", 20, 40),
-                    new DamageMove("Body Slam", "Grass", 15, 65),
-                    new DamageMove("Ember Spark", "Fire", 15, 50),
-                    new DamageMove("Focus Strike", "Grass", 10, 80)
-            };
+            List<Creature> roster = createRoster();
+            Collections.shuffle(roster);
 
-            Move[] moves2 = {
-                    new DamageMove("Flame Lash", "Fire", 15, 55),
-                    new DamageMove("Tackle", "Grass", 25, 40),
-                    new DamageMove("Inferno Burst", "Fire", 5, 85),
-                    new DamageMove("Tail Whip Hit", "Grass", 20, 45)
-            };
+            Creature p1 = roster.get(0);
+            Creature p2 = roster.get(1);
 
-
-            // 12-argument Creature constructor with id, growth rates, and 4 moves[span_0](start_span)[span_0](end_span)
-            Creature p1 = new Creature("Testmon A", "1", "Grass", 50, 5, 12, 2, 10, 2, 10, 2, moves1,null);
-                    Creature p2 = new Creature("Testmon B", "2", "Fire",   50, 5, 12, 2, 10, 2, 10, 2, moves2,null);
-
-                    Battle battle = new SingleBattle(p1, p2);
+            Battle battle = new SingleBattle(p1, p2);
             new GameWindow(battle).setVisible(true);
             dispose();
+
         });
 
         customBattleBtn.addActionListener(e ->
@@ -63,5 +53,56 @@ public class Menu extends JFrame {
         panel.add(creditsBtn);
 
         add(panel);
+    }
+
+    private List<Creature> createRoster() {
+        List<Creature> roster = new ArrayList<>();
+
+        Move[] fireMoves1 = {
+                new DamageMove("Flame Lash", "Fire", 15, 55),
+                new DamageMove("Ember Spark", "Fire", 20, 45),
+                new DamageMove("Inferno Burst", "Fire", 5, 85),
+                new DamageMove("Quick Jab", "Fire", 25, 35)
+        };
+        Move[] fireMoves2 = {
+                new DamageMove("Fire Spin", "Fire", 15, 50),
+                new DamageMove("Heat Wave", "Fire", 10, 70),
+                new DamageMove("Spark Tap", "Fire", 25, 40),
+                new DamageMove("Blaze Rush", "Fire", 10, 65)
+        };
+        Move[] waterMoves1 = {
+                new DamageMove("Aqua Jet", "Water", 20, 45),
+                new DamageMove("Tide Pulse", "Water", 15, 60),
+                new DamageMove("Hydro Crash", "Water", 5, 85),
+                new DamageMove("Splash Hit", "Water", 25, 35)
+        };
+        Move[] waterMoves2 = {
+                new DamageMove("Bubble Beam", "Water", 15, 55),
+                new DamageMove("Torrent", "Water", 10, 70),
+                new DamageMove("Spray", "Water", 25, 40),
+                new DamageMove("Wave Slam", "Water", 10, 65)
+        };
+        Move[] crystalMoves1 = {
+                new DamageMove("Shard Cut", "Crystal", 20, 45),
+                new DamageMove("Prism Burst", "Crystal", 10, 70),
+                new DamageMove("Glass Edge", "Crystal", 15, 55),
+                new DamageMove("Focus Strike", "Crystal", 10, 80)
+        };
+        Move[] crystalMoves2 = {
+                new DamageMove("Facet Beam", "Crystal", 15, 60),
+                new DamageMove("Mirror Hit", "Crystal", 20, 45),
+                new DamageMove("Crystal Nova", "Crystal", 5, 85),
+                new DamageMove("Splinter", "Crystal", 25, 35)
+        };
+
+
+        roster.add(new Creature("Pyro Boy", "1", "Fire", 50, 5, 12, 2, 10, 2, 10, 2, fireMoves1, "sprites/fire_1.png"));
+        roster.add(new Creature("Ember Girl", "2", "Fire", 50, 5, 12, 2, 10, 2, 10, 2, fireMoves2, "sprites/fire_2.png"));
+        roster.add(new Creature("Aqua Girl", "3", "Water", 50, 5, 12, 2, 10, 2, 10, 2, waterMoves1, "sprites/water_1.png"));
+        roster.add(new Creature("Tide Boy", "4", "Water", 50, 5, 12, 2, 10, 2, 10, 2, waterMoves2, "sprites/water_2.png"));
+        roster.add(new Creature("Glass Boy", "5", "Crystal", 50, 5, 12, 2, 10, 2, 10, 2, crystalMoves1, "sprites/glass_1.png"));
+        roster.add(new Creature("Prism Girl", "6", "Crystal", 50, 5, 12, 2, 10, 2, 10, 2, crystalMoves2, "sprites/glass_2.png"));
+
+        return roster;
     }
 }

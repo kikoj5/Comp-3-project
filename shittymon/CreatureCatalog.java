@@ -49,23 +49,23 @@ public class CreatureCatalog {
         }
         //moves
         for (int i = 0; i < 4; i++) {
-            if (creature.getMove(i) instanceof DamageMove) {
+            if (creature.getMoves()[i] instanceof DamageMove) {
                 lines.add("DAMAGE");
-                lines.add(creature.getMove(i).getMove_name());
-                lines.add(String.valueOf(creature.getMove(i).getMaxpp()));
-                lines.add(((DamageMove) creature.getMove(i)).getType());
-                lines.add(String.valueOf(((DamageMove) creature.getMove(i)).getPower()));
-            } else if (creature.getMove(i) instanceof HealingMove) {
+                lines.add(creature.getMoves()[i].getMove_name());
+                lines.add(String.valueOf(creature.getMoves()[i].getMaxpp()));
+                lines.add(((DamageMove) creature.getMoves()[i]).getType());
+                lines.add(String.valueOf(((DamageMove) creature.getMoves()[i]).getPower()));
+            } else if (creature.getMoves()[i] instanceof HealingMove) {
                 lines.add("HEALING");
-                lines.add(creature.getMove(i).getMove_name());
-                lines.add(String.valueOf(creature.getMove(i).getMaxpp()));
-                lines.add(String.valueOf(((HealingMove) creature.getMove(i)).getHealAmount()));
+                lines.add(creature.getMoves()[i].getMove_name());
+                lines.add(String.valueOf(creature.getMoves()[i].getMaxpp()));
+                lines.add(String.valueOf(((HealingMove) creature.getMoves()[i]).getHealAmount()));
 
-            } else if (creature.getMove(i) instanceof StatusMove) {
+            } else if (creature.getMoves()[i] instanceof StatusMove) {
                 lines.add("STATUS");
-                lines.add(creature.getMove(i).getMove_name());
-                lines.add(String.valueOf(creature.getMove(i).getMaxpp()));
-                lines.add(((StatusMove) creature.getMove(i)).getEffect().getName());
+                lines.add(creature.getMoves()[i].getMove_name());
+                lines.add(String.valueOf(creature.getMoves()[i].getMaxpp()));
+                lines.add(((StatusMove) creature.getMoves()[i]).getEffect().getName());
             } else {
                 throw new IllegalArgumentException("Invalid move type");
             }
@@ -212,4 +212,79 @@ public class CreatureCatalog {
             throw new IllegalArgumentException("Invalid Save");
         }
     }
+
+
+    //Create the catalog with 6 creatures, if the catalog is empty
+    public void seedDefaultCreatures() {
+        if (!catalog.isEmpty()) {
+            return;
+        }
+        addCreature(new Creature(
+                "Cinderpaws", "fire_01", "Fire",
+                95, 10, 62, 6, 48, 4, 60, 5,
+                new Move[]{
+                        new DamageMove("Ember Flick", "Fire", 15, 40),
+                        new DamageMove("Ash Jab", "Fire", 20, 30),
+                        new StatusMove("Smoke Hex", StatusEffect.WEAKEN, 10),
+                        new HealingMove("Warm Nap", 25, 10)
+                },
+                "sprites/fire_1.png"
+        ));
+        addCreature(new Creature(
+                "Scorchling", "fire_02", "Fire",
+                105, 11, 58, 5, 52, 5, 55, 4,
+                new Move[]{
+                        new DamageMove("Flame Spit", "Fire", 15, 45),
+                        new StatusMove("Cinder Bite", StatusEffect.POISON, 10),
+                        new DamageMove("Spark Dash", "Fire", 20, 30),
+                        new HealingMove("Glow Rest", 20, 10)
+                },
+                "sprites/fire_2.png"
+        ));
+        addCreature(new Creature(
+                "Puddlefin", "water_01", "Water",
+                100, 10, 55, 5, 55, 5, 58, 5,
+                new Move[]{
+                        new DamageMove("Splash Jet", "Water", 15, 42),
+                        new DamageMove("Tide Tap", "Water", 20, 30),
+                        new StatusMove("Static Ripple", StatusEffect.PARALYSIS, 10),
+                        new HealingMove("Mist Sip", 25, 10)
+                },
+                "sprites/water_1.png"
+        ));
+        addCreature(new Creature(
+                "Brineblob", "water_02", "Water",
+                112, 12, 52, 5, 60, 6, 46, 4,
+                new Move[]{
+                        new DamageMove("Foam Slam", "Water", 15, 40),
+                        new StatusMove("Brine Rot", StatusEffect.POISON, 10),
+                        new DamageMove("Drizzle Kick", "Water", 20, 32),
+                        new HealingMove("Bubble Mend", 30, 8)
+                },
+                "sprites/water_2.png"
+        ));
+        addCreature(new Creature(
+                "Mossling", "crystal_01", "Crystal",
+                102, 10, 56, 5, 56, 5, 54, 5,
+                new Move[]{
+                        new DamageMove("Leaf Toss", "Crystal", 15, 42),
+                        new DamageMove("Vine Whip", "Crystal", 20, 32),
+                        new StatusMove("Spore Fog", StatusEffect.PARALYSIS, 10),
+                        new HealingMove("Photosynth", 28, 10)
+                },
+                "sprites/glass_1.png"
+        ));
+        addCreature(new Creature(
+                "Briarhog", "crystal_02", "Crystal",
+                110, 11, 60, 6, 54, 5, 50, 4,
+                new Move[]{
+                        new DamageMove("Thorn Ram", "Crystal", 15, 46),
+                        new StatusMove("Sap Drain", StatusEffect.WEAKEN, 10),
+                        new DamageMove("Root Poke", "Crystal", 20, 30),
+                        new HealingMove("Moss Curl", 24, 10)
+                },
+                "sprites/glass_2.png"
+        ));
+    }
+
 }
