@@ -126,85 +126,90 @@ public class CreatureCatalog {
         if (lines.isEmpty()) {
             return;
         }
-        for (int i = 0; i < lines.size(); ) {
-            if (!lines.get(i).equals("CREATURE")) {
-                throw new IllegalArgumentException("Invalid Save.");
-            }
-            i++;
-            String name = lines.get(i);
-            i++;
-            String id = lines.get(i);
-            i++;
-            String type = lines.get(i);
-            i++;
-            int level = Integer.parseInt(lines.get(i));
-            i++;
-            int hp = Integer.parseInt(lines.get(i));
-            i++;
-            int hpGrowth = Integer.parseInt(lines.get(i));
-            i++;
-            int atk = Integer.parseInt(lines.get(i));
-            i++;
-            int atkGrowth = Integer.parseInt(lines.get(i));
-            i++;
-            int def = Integer.parseInt(lines.get(i));
-            i++;
-            int defGrowth = Integer.parseInt(lines.get(i));
-            i++;
-            int spd = Integer.parseInt(lines.get(i));
-            i++;
-            int spdGrowth = Integer.parseInt(lines.get(i));
-            i++;
-            String spritePath = lines.get(i);
-            i++;
-            Move[] moves = new Move[4];
-            for (int j = 0; j < 4; j++) {
-                String move_type = lines.get(i);
+        catalog.clear(); //prevents duplicated creatures.
+        try {
+
+
+            for (int i = 0; i < lines.size(); ) {
+                if (!lines.get(i).equals("CREATURE")) {
+                    throw new IllegalArgumentException("Invalid Save.");
+                }
                 i++;
-                String move_name = lines.get(i);
+                String name = lines.get(i);
                 i++;
-                int maxPp = Integer.parseInt(lines.get(i));
+                String id = lines.get(i);
                 i++;
-                if (move_type.equals("DAMAGE")) {
-                    String damage_type = lines.get(i);
+                String type = lines.get(i);
+                i++;
+                int level = Integer.parseInt(lines.get(i));
+                i++;
+                int hp = Integer.parseInt(lines.get(i));
+                i++;
+                int hpGrowth = Integer.parseInt(lines.get(i));
+                i++;
+                int atk = Integer.parseInt(lines.get(i));
+                i++;
+                int atkGrowth = Integer.parseInt(lines.get(i));
+                i++;
+                int def = Integer.parseInt(lines.get(i));
+                i++;
+                int defGrowth = Integer.parseInt(lines.get(i));
+                i++;
+                int spd = Integer.parseInt(lines.get(i));
+                i++;
+                int spdGrowth = Integer.parseInt(lines.get(i));
+                i++;
+                String spritePath = lines.get(i);
+                i++;
+                Move[] moves = new Move[4];
+                for (int j = 0; j < 4; j++) {
+                    String move_type = lines.get(i);
                     i++;
-                    int power = Integer.parseInt(lines.get(i));
+                    String move_name = lines.get(i);
                     i++;
-                    moves[j] = new DamageMove(move_name, damage_type, maxPp, power);
-                } else if (move_type.equals("HEALING")) {
-                    int healAmount = Integer.parseInt(lines.get(i));
+                    int maxPp = Integer.parseInt(lines.get(i));
                     i++;
-                    moves[j] = new HealingMove(move_name, healAmount, maxPp);
-                } else if (move_type.equals("STATUS")) {
-                    String effect = lines.get(i);
-                    i++;
-                    StatusEffect statusEffect;
-                    if (effect.equals("POISON")) {
-                        statusEffect = StatusEffect.POISON;
-                    } else if (effect.equals("PARALYSIS")) {
-                        statusEffect = StatusEffect.PARALYSIS;
-                    } else if (effect.equals("WEAKEN")) {
-                        statusEffect = StatusEffect.WEAKEN;
+                    if (move_type.equals("DAMAGE")) {
+                        String damage_type = lines.get(i);
+                        i++;
+                        int power = Integer.parseInt(lines.get(i));
+                        i++;
+                        moves[j] = new DamageMove(move_name, damage_type, maxPp, power);
+                    } else if (move_type.equals("HEALING")) {
+                        int healAmount = Integer.parseInt(lines.get(i));
+                        i++;
+                        moves[j] = new HealingMove(move_name, healAmount, maxPp);
+                    } else if (move_type.equals("STATUS")) {
+                        String effect = lines.get(i);
+                        i++;
+                        StatusEffect statusEffect;
+                        if (effect.equals("POISON")) {
+                            statusEffect = StatusEffect.POISON;
+                        } else if (effect.equals("PARALYSIS")) {
+                            statusEffect = StatusEffect.PARALYSIS;
+                        } else if (effect.equals("WEAKEN")) {
+                            statusEffect = StatusEffect.WEAKEN;
+                        } else {
+                            throw new IllegalArgumentException("invalid status effect");
+                        }
+                        moves[j] = new StatusMove(move_name, statusEffect, maxPp);
                     } else {
-                        throw new IllegalArgumentException("invalid status effect");
+                        throw new IllegalArgumentException("Invalid move type");
                     }
-                    moves[j] = new StatusMove(move_name, statusEffect, maxPp);
+                }
+                if (lines.get(i).equals("END CREATURE")) {
+                    i++;
+                    Creature creature = new Creature(name, id, type, hp, hpGrowth, atk, atkGrowth, def, defGrowth, spd, spdGrowth, moves, spritePath);
+                    creature.setLevel(level);
+                    addCreature(creature);
                 } else {
-                    throw new IllegalArgumentException("Invalid move type");
+                    throw new IllegalArgumentException("Invalid Save");
+
+
                 }
             }
-            if (lines.get(i).equals("END CREATURE")) {
-                i++;
-                Creature creature = new Creature(name, id, type, hp, hpGrowth, atk, atkGrowth, def, defGrowth, spd, spdGrowth, moves, spritePath);
-                creature.setLevel(level);
-                addCreature(creature);
-            } else {
-                throw new IllegalArgumentException("Invalid Save");
-
-
-            }
-
-
+        } catch (IndexOutOfBoundsException e){ //if the save dosent have the exepected line, ie: dosent follow the save format.
+            throw new IllegalArgumentException("Invalid Save");
         }
     }
 }
