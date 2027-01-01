@@ -46,7 +46,7 @@ public class Menu extends JFrame {
         newCreatureBtn.addActionListener(e ->
                 JOptionPane.showMessageDialog(this, "New Creature — soon!"));
         creditsBtn.addActionListener(e ->
-                JOptionPane.showMessageDialog(this, "Shittymon — team project"));
+                JOptionPane.showMessageDialog(this, "Shittymon: made by : Francisco, Natalia and Theresa."));
 
         panel.add(title);
         panel.add(randomBattleBtn);
