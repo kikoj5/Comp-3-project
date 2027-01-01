@@ -36,7 +36,7 @@ public class DamageMove extends Move{
             }else {multiplier=1;}
             damage = (int) max(1, round((double) power * creature1.getEffectiveAtk() / creature2.getCurrentDef() * multiplier * (creature1.getLevel() + 4) / 25));
             creature2.setCurrenthp(max(0, creature2.getCurrenthp() - damage)); // hp stops at 0
-            return creature1.getName() + " used " + move_name + " dealing " + damage + " ! hp is now" + creature2.getCurrenthp();
+            return creature1.getName() + " used " + move_name + " dealing " + damage + " damage! hp is now" + creature2.getCurrenthp();
         }
         else {
             return "Move not used!";

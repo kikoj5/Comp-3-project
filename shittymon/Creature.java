@@ -121,13 +121,14 @@ public class Creature {
         }else throw new IllegalArgumentException("Saved creature has invalid level");
     }
     public void levelUp(){
-        level++;
-        currentAtk= atk+atkGrowth*level;
-        currentDef= def+defGrowth*level;
-        currentSpd= spd+spdGrowth*level;
-        currenthp= hp+hpGrowth*level;
-        System.out.println(name+" has leveled up to level "+level+"!");
-    }
+        if(level< 20){
+            level++;
+            currentAtk= atk+atkGrowth*level;
+            currentDef= def+defGrowth*level;
+            currentSpd= spd+spdGrowth*level;
+            currenthp= hp+hpGrowth*level;
+            }
+        }
 
        public int heal(int healAmount) {
         if (healAmount <= 0 || currenthp >= getMaxHp()) {

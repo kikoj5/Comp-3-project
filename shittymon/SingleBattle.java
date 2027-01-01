@@ -9,10 +9,12 @@ public class SingleBattle implements Battle {
     private final Creature creature2;//enemy
     private final ArrayList<String> last_messages;
     private final Random random = new Random();
+    private boolean winnerLevelledUp;
 
     public SingleBattle(Creature c1, Creature c2){
         this.creature1=c1;
         this.creature2=c2;
+        this.winnerLevelledUp=false;
         //reset all creatures to not carry over any effects from previous battles
         creature1.resetForBattle();
         creature2.resetForBattle();
@@ -40,6 +42,11 @@ public class SingleBattle implements Battle {
 
     @Override
     public boolean isOver() {
+        if (!winnerLevelledUp && getWinner()!=null){
+            getWinner().levelUp();
+            winnerLevelledUp=true;
+            last_messages.add(getWinner().getName()+" leveled up to "+getWinner().getLevel());
+        }
         return getWinner() != null; // if there is a winner, the game is over.
     }
 

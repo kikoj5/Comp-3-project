@@ -134,6 +134,7 @@ public class GameWindow extends JFrame {
             if (!battleEndShown) {
                 battleEndShown = true;
                 Creature winner = battle.getWinner();
+                catalog.save(); //saving after every battle
                 String text = (winner != null) ? ("Winner: " + winner.getName() + "!") : "Battle over!";
                 logArea.append("=== " + text + " ===\n");
                 JOptionPane.showMessageDialog(this, text);
