@@ -8,7 +8,9 @@ import java.util.Collections;
 
 //main menu window
 public class Menu extends JFrame {
-    public Menu() {
+    private CreatureCatalog catalog;
+    public Menu(CreatureCatalog catalog) {
+        this.catalog=catalog;
         setTitle("Shittymon");
         setSize(400, 350);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -27,14 +29,14 @@ public class Menu extends JFrame {
 
         // temporary placeholders
         randomBattleBtn.addActionListener(e -> {
-            List<Creature> roster = createRoster();
+            List<Creature> roster = catalog.getCatalog();
             Collections.shuffle(roster);
 
             Creature p1 = roster.get(0);
             Creature p2 = roster.get(1);
 
             Battle battle = new SingleBattle(p1, p2);
-            new GameWindow(battle).setVisible(true);
+            new GameWindow(battle, catalog).setVisible(true);
             dispose();
 
         });
@@ -55,8 +57,8 @@ public class Menu extends JFrame {
         add(panel);
     }
 
-    private List<Creature> createRoster() {
-        List<Creature> roster = new ArrayList<>();
+    public static ArrayList<Creature> createRoster() {
+        ArrayList<Creature> roster = new ArrayList<>();
 
         Move[] fireMoves1 = {
                 new DamageMove("Flame Lash", "Fire", 15, 55),

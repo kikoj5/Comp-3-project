@@ -62,10 +62,20 @@ public class CreatureCatalog {
                 lines.add(String.valueOf(((HealingMove) creature.getMoves()[i]).getHealAmount()));
 
             } else if (creature.getMoves()[i] instanceof StatusMove) {
+                StatusEffect effect = ((StatusMove) creature.getMoves()[i]).getEffect();
                 lines.add("STATUS");
                 lines.add(creature.getMoves()[i].getMove_name());
                 lines.add(String.valueOf(creature.getMoves()[i].getMaxpp()));
-                lines.add(((StatusMove) creature.getMoves()[i]).getEffect().getName());
+                // saves only known status effects (locked)
+                if (effect.equals(StatusEffect.POISON)) {
+                    lines.add("POISON");
+                } else if (effect.equals(StatusEffect.PARALYSIS)) {
+                    lines.add("PARALYSIS");
+                } else if (effect.equals(StatusEffect.WEAKEN)) {
+                    lines.add("WEAKEN");
+                } else {
+                    throw new IllegalArgumentException("Invalid status effect");
+                }
             } else {
                 throw new IllegalArgumentException("Invalid move type");
             }
@@ -208,7 +218,8 @@ public class CreatureCatalog {
 
                 }
             }
-        } catch (IndexOutOfBoundsException e){ //if the save dosent have the exepected line, ie: dosent follow the save format.
+        } catch (IndexOutOfBoundsException | NumberFormatException e){ //if the save dosent have the exepected line, ie: dosent follow the save format.
+            // index is for too little lines, number format for letters in number spaces
             throw new IllegalArgumentException("Invalid Save");
         }
     }

@@ -6,6 +6,7 @@ import java.io.File;
 
 // Battle window: connects battle logic (Battle) with buttons, HP bars, and the log
 public class GameWindow extends JFrame {
+    private final CreatureCatalog catalog;
     private final Battle battle; // Ready battle instance passed from Menu
     private final JLabel playerSprite = new JLabel("", SwingConstants.CENTER);
     private final JLabel enemySprite = new JLabel("", SwingConstants.CENTER);
@@ -17,8 +18,9 @@ public class GameWindow extends JFrame {
     private final JButton[] moveButtons = new JButton[4];
     private boolean battleEndShown = false; // Prevents duplicate end-of-battle dialogs
 
-    public GameWindow(Battle battle) {
+    public GameWindow(Battle battle , CreatureCatalog catalog) {
         this.battle = battle;
+        this.catalog= catalog;
 
         // Set up the frame and split it into 3 zones: stats on top, log in center, controls at bottom
         setTitle("Shittymon - Battle");
@@ -80,7 +82,7 @@ public class GameWindow extends JFrame {
 
         JButton backBtn = new JButton("Back to Menu");
         backBtn.addActionListener(e -> {
-            new Menu().setVisible(true);
+            new Menu(catalog).setVisible(true);
             dispose();
         });
 
