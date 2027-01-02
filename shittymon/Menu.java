@@ -42,9 +42,66 @@ public class Menu extends JFrame {
         });
 
         customBattleBtn.addActionListener(e ->
-                JOptionPane.showMessageDialog(this, "Custom Battle — soon!"));
-        newCreatureBtn.addActionListener(e ->
-                JOptionPane.showMessageDialog(this, "New Creature — soon!"));
+                {
+                    ArrayList<Creature> roster = catalog.getCatalog();
+
+                    if (roster.size() < 2) {
+                        JOptionPane.showMessageDialog(this, "You need at least two creatures!");
+                        return;
+                    }
+                    JComboBox<Creature> playerChoice = new JComboBox<>(
+                            roster.toArray(new Creature[0]));
+                    JComboBox<Creature> enemyChoice = new JComboBox<>(
+                            roster.toArray(new Creature[0]));
+                    DefaultListCellRenderer renderer = new DefaultListCellRenderer() {
+                        @Override
+                        public Component getListCellRendererComponent(
+                                JList<?> list, Object value, int index,
+                                boolean isSelected, boolean cellHasFocus) {
+
+                            super.getListCellRendererComponent(
+                                    list, value, index, isSelected, cellHasFocus);
+
+                            if (value instanceof Creature) {
+                                setText(((Creature) value).getName());
+                            }
+
+                            return this;
+                        }
+                    };
+
+                    playerChoice.setRenderer(renderer);
+                    enemyChoice.setRenderer(renderer);
+
+                    JPanel selectionPanel = new JPanel(new GridLayout(2, 2, 10, 10));
+                    selectionPanel.add(new JLabel("Your creature:"));
+                    selectionPanel.add(playerChoice);
+                    selectionPanel.add(new JLabel("Enemy creature:"));
+                    selectionPanel.add(enemyChoice);
+
+                    int result = JOptionPane.showConfirmDialog(
+                            this, selectionPanel, "Custom Battle",
+                            JOptionPane.OK_CANCEL_OPTION,
+                            JOptionPane.PLAIN_MESSAGE
+                    );
+                    if (result == JOptionPane.OK_OPTION) {
+                        Creature player = (Creature) playerChoice.getSelectedItem();
+                        Creature enemy = (Creature) enemyChoice.getSelectedItem();
+                        if (player == enemy) {
+                            JOptionPane.showMessageDialog(this,
+                                    "Choose two different creatures!");
+                            return;
+                        }
+                        Battle battle = new SingleBattle(player, enemy);
+                        new GameWindow(battle, catalog).setVisible(true);
+                        dispose();
+                    }
+                });
+        newCreatureBtn.addActionListener(e ->{
+            Creator creator= new Creator(this,catalog);
+            creator.setVisible(true);
+                }
+                );
         creditsBtn.addActionListener(e ->
                 JOptionPane.showMessageDialog(this, "Shittymon: made by : Francisco, Natalia and Theresa."));
 
@@ -58,6 +115,7 @@ public class Menu extends JFrame {
     }
 
     public static ArrayList<Creature> createRoster() {
+        //this is a roster for backup. it contains the 6 defualt creatures made by us.
         ArrayList<Creature> roster = new ArrayList<>();
 
         Move[] fireMoves1 = {
