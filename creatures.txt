@@ -1,0 +1,210 @@
+CREATURE
+Pyro Boy
+1
+Fire
+1
+50
+5
+12
+2
+10
+2
+10
+2
+sprites/fire_1.png
+DAMAGE
+Flame Lash
+15
+Fire
+55
+DAMAGE
+Ember Spark
+20
+Fire
+45
+DAMAGE
+Inferno Burst
+5
+Fire
+85
+DAMAGE
+Quick Jab
+25
+Fire
+35
+END CREATURE
+CREATURE
+Ember Girl
+2
+Fire
+3
+50
+5
+12
+2
+10
+2
+10
+2
+sprites/fire_2.png
+DAMAGE
+Fire Spin
+15
+Fire
+50
+DAMAGE
+Heat Wave
+10
+Fire
+70
+DAMAGE
+Spark Tap
+25
+Fire
+40
+DAMAGE
+Blaze Rush
+10
+Fire
+65
+END CREATURE
+CREATURE
+Aqua Girl
+3
+Water
+2
+50
+5
+12
+2
+10
+2
+10
+2
+sprites/water_1.png
+DAMAGE
+Aqua Jet
+20
+Water
+45
+DAMAGE
+Tide Pulse
+15
+Water
+60
+DAMAGE
+Hydro Crash
+5
+Water
+85
+DAMAGE
+Splash Hit
+25
+Water
+35
+END CREATURE
+CREATURE
+Tide Boy
+4
+Water
+1
+50
+5
+12
+2
+10
+2
+10
+2
+sprites/water_2.png
+DAMAGE
+Bubble Beam
+15
+Water
+55
+DAMAGE
+Torrent
+10
+Water
+70
+DAMAGE
+Spray
+25
+Water
+40
+DAMAGE
+Wave Slam
+10
+Water
+65
+END CREATURE
+CREATURE
+Glass Boy
+5
+Crystal
+2
+50
+5
+12
+2
+10
+2
+10
+2
+sprites/glass_1.png
+DAMAGE
+Shard Cut
+20
+Crystal
+45
+DAMAGE
+Prism Burst
+10
+Crystal
+70
+DAMAGE
+Glass Edge
+15
+Crystal
+55
+DAMAGE
+Focus Strike
+10
+Crystal
+80
+END CREATURE
+CREATURE
+Prism Girl
+6
+Crystal
+2
+50
+5
+12
+2
+10
+2
+10
+2
+sprites/glass_2.png
+DAMAGE
+Facet Beam
+15
+Crystal
+60
+DAMAGE
+Mirror Hit
+20
+Crystal
+45
+DAMAGE
+Crystal Nova
+5
+Crystal
+85
+DAMAGE
+Splinter
+25
+Crystal
+35
+END CREATURE
